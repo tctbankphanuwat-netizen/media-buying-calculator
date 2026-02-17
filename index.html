@@ -20,6 +20,8 @@
             --success: #22c55e;
             --warning: #eab308;
             --error: #ef4444;
+            --blue: #3b82f6;
+            --purple: #a855f7;
         }
 
         * {
@@ -68,7 +70,6 @@
             66% { transform: translate(-1%, 1%) rotate(-1deg); }
         }
 
-        /* Grid Pattern Overlay */
         .grid-overlay {
             position: fixed;
             top: 0;
@@ -86,7 +87,7 @@
         .container {
             position: relative;
             z-index: 1;
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 40px 20px;
         }
@@ -94,7 +95,7 @@
         /* Header */
         header {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
             animation: fadeInDown 0.8s ease-out;
         }
 
@@ -148,7 +149,7 @@
         /* Main Layout */
         .main-grid {
             display: grid;
-            grid-template-columns: 1fr 1.2fr;
+            grid-template-columns: 380px 1fr;
             gap: 30px;
             animation: fadeIn 1s ease-out 0.3s both;
         }
@@ -158,7 +159,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 1200px) {
             .main-grid {
                 grid-template-columns: 1fr;
             }
@@ -169,62 +170,69 @@
             background: linear-gradient(145deg, var(--surface-light), var(--surface));
             border: 1px solid var(--border);
             border-radius: 24px;
-            padding: 30px;
+            padding: 25px;
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
         }
 
         .card:hover {
             border-color: rgba(249, 115, 22, 0.3);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
 
         .card-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             padding-bottom: 15px;
             border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .card-icon {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            border-radius: 12px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
         }
 
         .card-title {
             font-family: 'Kanit', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 500;
         }
 
         /* Input Groups */
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .input-label {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .label-text {
             font-weight: 500;
             color: var(--text);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .label-hint {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
@@ -232,31 +240,24 @@
             position: relative;
         }
 
-        .input-prefix, .input-suffix {
+        .input-suffix {
             position: absolute;
             top: 50%;
+            right: 14px;
             transform: translateY(-50%);
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             pointer-events: none;
         }
 
-        .input-prefix {
-            left: 16px;
-        }
-
-        .input-suffix {
-            right: 16px;
-        }
-
-        input[type="number"] {
+        input[type="number"], input[type="text"] {
             width: 100%;
             background: var(--primary);
             border: 2px solid var(--border);
-            border-radius: 14px;
-            padding: 16px 50px 16px 16px;
+            border-radius: 12px;
+            padding: 14px 45px 14px 14px;
             color: var(--text);
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-family: 'Sarabun', sans-serif;
             transition: all 0.3s ease;
             -moz-appearance: textfield;
@@ -268,105 +269,327 @@
             margin: 0;
         }
 
-        input[type="number"]:focus {
+        input[type="number"]:focus, input[type="text"]:focus {
             outline: none;
             border-color: var(--accent);
             box-shadow: 0 0 0 4px var(--accent-glow);
         }
 
-        input[type="number"]:hover {
-            border-color: var(--text-muted);
+        /* Campaign Name Input */
+        .campaign-name-input {
+            padding-right: 14px;
         }
 
-        input.has-prefix {
-            padding-left: 45px;
-        }
-
-        /* Results Section */
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        @media (max-width: 600px) {
-            .results-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .result-card {
-            background: var(--primary);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            border: none;
         }
 
-        .result-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--accent), var(--accent-light));
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
         }
 
-        .result-card:hover {
-            transform: translateY(-3px);
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .btn-secondary:hover {
             border-color: var(--accent);
+            color: var(--accent);
         }
 
-        .result-card:hover::before {
-            opacity: 1;
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #16a34a);
+            color: white;
         }
 
-        .result-card.highlight {
-            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
-            border-color: var(--accent);
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
         }
 
-        .result-card.highlight::before {
-            opacity: 1;
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
         }
 
-        .result-label {
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        /* Results Preview */
+        .results-preview {
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--primary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .preview-title {
             font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .result-value {
-            font-family: 'Kanit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.2;
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
         }
 
-        .result-card.highlight .result-value {
+        .preview-item {
+            padding: 10px;
+            background: var(--surface-light);
+            border-radius: 8px;
+        }
+
+        .preview-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .preview-value {
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .preview-value.highlight {
             color: var(--accent-light);
         }
 
-        .result-unit {
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: var(--text-muted);
-            margin-left: 5px;
+        .preview-value.success {
+            color: var(--success);
         }
 
-        /* Formula Info */
+        /* Comparison Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 16px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .comparison-table th:first-child,
+        .comparison-table td:first-child {
+            text-align: left;
+            position: sticky;
+            left: 0;
+            background: var(--surface-light);
+            z-index: 5;
+        }
+
+        .comparison-table th:first-child {
+            background: var(--primary);
+            z-index: 15;
+        }
+
+        .comparison-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        .comparison-table tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .comparison-table tbody tr:nth-child(even):hover {
+            background: rgba(249, 115, 22, 0.05);
+        }
+
+        .comparison-table td {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .campaign-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .campaign-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .cell-highlight {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .cell-success {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .cell-warning {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .cell-error {
+            color: var(--error);
+            font-weight: 600;
+        }
+
+        /* Actions Column */
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .action-btn.delete:hover {
+            border-color: var(--error);
+            color: var(--error);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .empty-hint {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-family: 'Kanit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .stat-value.orange { color: var(--accent-light); }
+        .stat-value.green { color: var(--success); }
+        .stat-value.blue { color: var(--blue); }
+        .stat-value.purple { color: var(--purple); }
+
+        /* Export Section */
+        .export-section {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Formula Section */
         .formula-section {
-            margin-top: 25px;
-            padding-top: 20px;
+            margin-top: 20px;
+            padding-top: 15px;
             border-top: 1px solid var(--border);
         }
 
@@ -407,186 +630,111 @@
 
         .formula-list {
             margin-top: 15px;
-            padding: 20px;
+            padding: 15px;
             background: var(--primary);
             border-radius: 12px;
             border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
         }
 
         .formula-item {
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px dashed var(--border);
-        }
-
-        .formula-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: var(--surface-light);
+            border-radius: 8px;
         }
 
         .formula-name {
             font-weight: 500;
             color: var(--accent-light);
-            min-width: 120px;
+            min-width: 90px;
+            font-size: 0.85rem;
         }
 
         .formula-equation {
             color: var(--text-muted);
             font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-        }
-
-        /* Average Revenue Input */
-        .avg-revenue-section {
-            margin-top: 15px;
-            padding: 15px;
-            background: rgba(249, 115, 22, 0.05);
-            border: 1px dashed var(--accent);
-            border-radius: 12px;
-        }
-
-        .avg-revenue-label {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        /* Reset Button */
-        .btn-reset {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            margin-top: 20px;
-            padding: 14px 24px;
-            background: transparent;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            color: var(--text-muted);
-            font-family: 'Sarabun', sans-serif;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-reset:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: rgba(249, 115, 22, 0.05);
-        }
-
-        /* Performance Indicator */
-        .performance-bar {
-            margin-top: 20px;
-            padding: 15px;
-            background: var(--primary);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .performance-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .performance-track {
-            height: 8px;
-            background: var(--surface-light);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .performance-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--error), var(--warning), var(--success));
-            border-radius: 4px;
-            transition: width 0.5s ease;
-        }
-
-        /* Tooltip */
-        .tooltip {
-            position: relative;
-            display: inline-flex;
-            cursor: help;
-        }
-
-        .tooltip::after {
-            content: attr(data-tip);
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 8px 12px;
-            background: var(--surface-light);
-            border: 1px solid var(--border);
-            border-radius: 8px;
             font-size: 0.8rem;
-            color: var(--text);
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-
-        .tooltip:hover::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(-5px);
         }
 
         /* Footer */
         footer {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 40px;
             padding: 20px;
             color: var(--text-muted);
             font-size: 0.85rem;
         }
 
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .export-section {
+                flex-direction: column;
+            }
+            
+            .export-section .btn {
+                width: 100%;
+            }
         }
 
-        footer a:hover {
-            text-decoration: underline;
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
 
-        /* Animations */
-        .animate-number {
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 24px;
+            background: var(--surface-light);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
             transition: all 0.3s ease;
+            z-index: 1000;
         }
 
-        .result-card {
-            animation: slideUp 0.5s ease-out;
-            animation-fill-mode: both;
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
         }
 
-        .result-card:nth-child(1) { animation-delay: 0.1s; }
-        .result-card:nth-child(2) { animation-delay: 0.15s; }
-        .result-card:nth-child(3) { animation-delay: 0.2s; }
-        .result-card:nth-child(4) { animation-delay: 0.25s; }
-        .result-card:nth-child(5) { animation-delay: 0.3s; }
-        .result-card:nth-child(6) { animation-delay: 0.35s; }
-
-        @keyframes slideUp {
-            from { 
-                opacity: 0; 
-                transform: translateY(20px); 
-            }
-            to { 
-                opacity: 1; 
-                transform: translateY(0); 
-            }
+        .toast-icon {
+            font-size: 20px;
         }
     </style>
 </head>
@@ -600,15 +748,26 @@
                 <div class="logo-icon">📊</div>
             </div>
             <h1>Media Buying Calculator</h1>
-            <p class="subtitle">เครื่องคำนวณงบประมาณและประสิทธิภาพการซื้อสื่อโฆษณา</p>
+            <p class="subtitle">เครื่องคำนวณและเปรียบเทียบประสิทธิภาพแคมเปญโฆษณา</p>
         </header>
 
         <div class="main-grid">
             <!-- Input Section -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-icon">⚙️</div>
-                    <h2 class="card-title">กรอกข้อมูล</h2>
+                    <div class="card-header-left">
+                        <div class="card-icon">⚙️</div>
+                        <h2 class="card-title">สร้างแคมเปญ</h2>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label">
+                        <span class="label-text">📝 ชื่อแคมเปญ</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="text" id="campaignName" class="campaign-name-input" placeholder="Campaign 1" value="Campaign 1">
+                    </div>
                 </div>
 
                 <div class="input-group">
@@ -624,7 +783,7 @@
 
                 <div class="input-group">
                     <div class="input-label">
-                        <span class="label-text">👁️ CPM (ต้นทุนต่อพันการแสดงผล)</span>
+                        <span class="label-text">👁️ CPM</span>
                         <span class="label-hint">Cost per Mille</span>
                     </div>
                     <div class="input-wrapper">
@@ -635,7 +794,7 @@
 
                 <div class="input-group">
                     <div class="input-label">
-                        <span class="label-text">👆 CPC (ต้นทุนต่อคลิก)</span>
+                        <span class="label-text">👆 CPC</span>
                         <span class="label-hint">Cost per Click</span>
                     </div>
                     <div class="input-wrapper">
@@ -646,7 +805,7 @@
 
                 <div class="input-group">
                     <div class="input-label">
-                        <span class="label-text">🎯 CVR (อัตราการแปลง)</span>
+                        <span class="label-text">🎯 CVR</span>
                         <span class="label-hint">Conversion Rate</span>
                     </div>
                     <div class="input-wrapper">
@@ -655,115 +814,64 @@
                     </div>
                 </div>
 
-                <div class="avg-revenue-section">
+                <div class="input-group">
                     <div class="input-label">
-                        <span class="label-text">💵 รายได้เฉลี่ยต่อ Conversion</span>
-                        <span class="label-hint">สำหรับคำนวณ ROAS</span>
+                        <span class="label-text">🏷️ Product Price/Unit</span>
+                        <span class="label-hint">ราคาสินค้าต่อชิ้น</span>
                     </div>
                     <div class="input-wrapper">
-                        <input type="number" id="avgRevenue" placeholder="500" value="500" min="0" step="1">
+                        <input type="number" id="productPrice" placeholder="500" value="500" min="0" step="1">
                         <span class="input-suffix">฿</span>
                     </div>
                 </div>
 
-                <button class="btn-reset" onclick="resetCalculator()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                        <path d="M3 3v5h5"/>
-                    </svg>
-                    รีเซ็ตค่าทั้งหมด
-                </button>
-            </div>
-
-            <!-- Results Section -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon">📈</div>
-                    <h2 class="card-title">ผลลัพธ์การคำนวณ</h2>
-                </div>
-
-                <div class="results-grid">
-                    <div class="result-card">
-                        <div class="result-label">
-                            <span>👁️</span> Impressions (การแสดงผล)
-                        </div>
-                        <div class="result-value">
-                            <span id="result-impressions">0</span>
-                            <span class="result-unit">ครั้ง</span>
-                        </div>
+                <!-- Results Preview -->
+                <div class="results-preview">
+                    <div class="preview-title">
+                        <span>📈</span> ผลลัพธ์เบื้องต้น
                     </div>
-
-                    <div class="result-card">
-                        <div class="result-label">
-                            <span>👆</span> Clicks (คลิก)
+                    <div class="preview-grid">
+                        <div class="preview-item">
+                            <div class="preview-label">Impressions</div>
+                            <div class="preview-value" id="preview-impressions">0</div>
                         </div>
-                        <div class="result-value">
-                            <span id="result-clicks">0</span>
-                            <span class="result-unit">ครั้ง</span>
+                        <div class="preview-item">
+                            <div class="preview-label">Clicks</div>
+                            <div class="preview-value" id="preview-clicks">0</div>
                         </div>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-label">
-                            <span>🔄</span> CTR (Click-Through Rate)
+                        <div class="preview-item">
+                            <div class="preview-label">Conversions</div>
+                            <div class="preview-value highlight" id="preview-conversions">0</div>
                         </div>
-                        <div class="result-value">
-                            <span id="result-ctr">0</span>
-                            <span class="result-unit">%</span>
+                        <div class="preview-item">
+                            <div class="preview-label">CTR</div>
+                            <div class="preview-value" id="preview-ctr">0%</div>
                         </div>
-                    </div>
-
-                    <div class="result-card highlight">
-                        <div class="result-label">
-                            <span>🎯</span> Conversions (การแปลง)
+                        <div class="preview-item">
+                            <div class="preview-label">CPA</div>
+                            <div class="preview-value highlight" id="preview-cpa">฿0</div>
                         </div>
-                        <div class="result-value">
-                            <span id="result-conversions">0</span>
-                            <span class="result-unit">ครั้ง</span>
-                        </div>
-                    </div>
-
-                    <div class="result-card highlight">
-                        <div class="result-label">
-                            <span>💰</span> CPA (ต้นทุนต่อการแปลง)
-                        </div>
-                        <div class="result-value">
-                            <span id="result-cpa">0</span>
-                            <span class="result-unit">฿</span>
-                        </div>
-                    </div>
-
-                    <div class="result-card highlight">
-                        <div class="result-label">
-                            <span>📊</span> ROAS (Return on Ad Spend)
-                        </div>
-                        <div class="result-value">
-                            <span id="result-roas">0</span>
-                            <span class="result-unit">x</span>
+                        <div class="preview-item">
+                            <div class="preview-label">ROAS</div>
+                            <div class="preview-value success" id="preview-roas">0x</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Performance Bar -->
-                <div class="performance-bar">
-                    <div class="performance-label">
-                        <span>ประสิทธิภาพ ROAS</span>
-                        <span id="roas-status">-</span>
-                    </div>
-                    <div class="performance-track">
-                        <div class="performance-fill" id="roas-bar" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <!-- Revenue Summary -->
-                <div class="result-card" style="margin-top: 15px; background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05)); border-color: #22c55e;">
-                    <div class="result-label">
-                        <span>💵</span> Estimated Revenue (รายได้โดยประมาณ)
-                    </div>
-                    <div class="result-value" style="color: #4ade80;">
-                        <span id="result-revenue">0</span>
-                        <span class="result-unit">฿</span>
-                    </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="addCampaign()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        บันทึกแคมเปญ
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetForm()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        รีเซ็ต
+                    </button>
                 </div>
 
                 <!-- Formula Section -->
@@ -778,7 +886,7 @@
                         <div class="formula-list">
                             <div class="formula-item">
                                 <span class="formula-name">Impressions</span>
-                                <span class="formula-equation">= (Budget ÷ CPM) × 1,000</span>
+                                <span class="formula-equation">= (Budget ÷ CPM) × 1000</span>
                             </div>
                             <div class="formula-item">
                                 <span class="formula-name">Clicks</span>
@@ -786,7 +894,7 @@
                             </div>
                             <div class="formula-item">
                                 <span class="formula-name">CTR</span>
-                                <span class="formula-equation">= (Clicks ÷ Impressions) × 100</span>
+                                <span class="formula-equation">= (Clicks ÷ Impr.) × 100</span>
                             </div>
                             <div class="formula-item">
                                 <span class="formula-name">Conversions</span>
@@ -797,26 +905,129 @@
                                 <span class="formula-equation">= Budget ÷ Conversions</span>
                             </div>
                             <div class="formula-item">
+                                <span class="formula-name">Revenue</span>
+                                <span class="formula-equation">= Conv. × Price/Unit</span>
+                            </div>
+                            <div class="formula-item">
                                 <span class="formula-name">ROAS</span>
                                 <span class="formula-equation">= Revenue ÷ Budget</span>
                             </div>
                             <div class="formula-item">
-                                <span class="formula-name">Revenue</span>
-                                <span class="formula-equation">= Conversions × Avg Revenue</span>
+                                <span class="formula-name">Profit</span>
+                                <span class="formula-equation">= Revenue - Budget</span>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <div class="card-icon">📈</div>
+                        <h2 class="card-title">เปรียบเทียบแคมเปญ</h2>
+                    </div>
+                    <div class="export-section">
+                        <button class="btn btn-success" onclick="exportCSV()" id="exportBtn" style="display: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Export CSV
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearAllCampaigns()" id="clearBtn" style="display: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            ลบทั้งหมด
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="stats-summary" id="statsSummary" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-label">จำนวนแคมเปญ</div>
+                        <div class="stat-value blue" id="totalCampaigns">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">งบประมาณรวม</div>
+                        <div class="stat-value orange" id="totalBudget">฿0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">รายได้รวม</div>
+                        <div class="stat-value green" id="totalRevenue">฿0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">กำไร/ขาดทุน</div>
+                        <div class="stat-value purple" id="totalProfit">฿0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">ROAS เฉลี่ย</div>
+                        <div class="stat-value green" id="avgRoas">0x</div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="table-container" id="tableContainer">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">📋</div>
+                        <div class="empty-text">ยังไม่มีแคมเปญ</div>
+                        <div class="empty-hint">กรอกข้อมูลและกด "บันทึกแคมเปญ" เพื่อเริ่มเปรียบเทียบ</div>
+                    </div>
+                    <table class="comparison-table" id="comparisonTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>แคมเปญ</th>
+                                <th>Budget (฿)</th>
+                                <th>CPM (฿)</th>
+                                <th>CPC (฿)</th>
+                                <th>CVR (%)</th>
+                                <th>Price/Unit (฿)</th>
+                                <th>Impressions</th>
+                                <th>Clicks</th>
+                                <th>CTR (%)</th>
+                                <th>Conversions</th>
+                                <th>CPA (฿)</th>
+                                <th>Revenue (฿)</th>
+                                <th>ROAS</th>
+                                <th>Profit (฿)</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
         <footer>
             <p>Media Buying Budget & Performance Calculator</p>
-            <p style="margin-top: 5px; opacity: 0.7;">ปรับค่าต่างๆ และระบบจะคำนวณผลลัพธ์ให้อัตโนมัติ</p>
+            <p style="margin-top: 5px; opacity: 0.7;">บันทึกหลายแคมเปญเพื่อเปรียบเทียบประสิทธิภาพ</p>
         </footer>
     </div>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toastMessage">บันทึกสำเร็จ!</span>
+    </div>
+
     <script>
+        // Campaign colors
+        const campaignColors = [
+            '#f97316', '#3b82f6', '#22c55e', '#a855f7', '#ec4899',
+            '#14b8a6', '#f59e0b', '#6366f1', '#ef4444', '#06b6d4'
+        ];
+
+        // Store campaigns
+        let campaigns = [];
+        let campaignCounter = 1;
+
         // Format number with commas
         function formatNumber(num, decimals = 0) {
             if (isNaN(num) || !isFinite(num)) return '0';
@@ -826,84 +1037,314 @@
             });
         }
 
-        // Calculate all metrics
-        function calculate() {
-            const budget = parseFloat(document.getElementById('budget').value) || 0;
-            const cpm = parseFloat(document.getElementById('cpm').value) || 0;
-            const cpc = parseFloat(document.getElementById('cpc').value) || 0;
-            const cvr = parseFloat(document.getElementById('cvr').value) || 0;
-            const avgRevenue = parseFloat(document.getElementById('avgRevenue').value) || 0;
-
-            // Calculate metrics
+        // Calculate metrics from inputs
+        function calculateMetrics(budget, cpm, cpc, cvr, productPrice) {
             const impressions = cpm > 0 ? (budget / cpm) * 1000 : 0;
             const clicks = cpc > 0 ? budget / cpc : 0;
             const ctr = impressions > 0 ? (clicks / impressions) * 100 : 0;
             const conversions = clicks * (cvr / 100);
             const cpa = conversions > 0 ? budget / conversions : 0;
-            const revenue = conversions * avgRevenue;
+            const revenue = conversions * productPrice;
             const roas = budget > 0 ? revenue / budget : 0;
+            const profit = revenue - budget;
 
-            // Update display with animation
-            animateValue('result-impressions', impressions, 0);
-            animateValue('result-clicks', clicks, 0);
-            animateValue('result-ctr', ctr, 2);
-            animateValue('result-conversions', conversions, 0);
-            animateValue('result-cpa', cpa, 2);
-            animateValue('result-roas', roas, 2);
-            animateValue('result-revenue', revenue, 0);
-
-            // Update ROAS performance bar
-            updateRoasBar(roas);
+            return {
+                impressions,
+                clicks,
+                ctr,
+                conversions,
+                cpa,
+                revenue,
+                roas,
+                profit
+            };
         }
 
-        // Animate number change
-        function animateValue(elementId, targetValue, decimals) {
-            const element = document.getElementById(elementId);
-            const currentValue = parseFloat(element.textContent.replace(/,/g, '')) || 0;
-            const duration = 300;
-            const steps = 20;
-            const stepTime = duration / steps;
-            const increment = (targetValue - currentValue) / steps;
-            let step = 0;
+        // Update preview
+        function updatePreview() {
+            const budget = parseFloat(document.getElementById('budget').value) || 0;
+            const cpm = parseFloat(document.getElementById('cpm').value) || 0;
+            const cpc = parseFloat(document.getElementById('cpc').value) || 0;
+            const cvr = parseFloat(document.getElementById('cvr').value) || 0;
+            const productPrice = parseFloat(document.getElementById('productPrice').value) || 0;
 
-            const timer = setInterval(() => {
-                step++;
-                const newValue = currentValue + (increment * step);
-                element.textContent = formatNumber(newValue, decimals);
-                
-                if (step >= steps) {
-                    clearInterval(timer);
-                    element.textContent = formatNumber(targetValue, decimals);
-                }
-            }, stepTime);
+            const metrics = calculateMetrics(budget, cpm, cpc, cvr, productPrice);
+
+            document.getElementById('preview-impressions').textContent = formatNumber(metrics.impressions);
+            document.getElementById('preview-clicks').textContent = formatNumber(metrics.clicks);
+            document.getElementById('preview-conversions').textContent = formatNumber(metrics.conversions);
+            document.getElementById('preview-ctr').textContent = formatNumber(metrics.ctr, 2) + '%';
+            document.getElementById('preview-cpa').textContent = '฿' + formatNumber(metrics.cpa, 2);
+            document.getElementById('preview-roas').textContent = formatNumber(metrics.roas, 2) + 'x';
         }
 
-        // Update ROAS performance bar
-        function updateRoasBar(roas) {
-            const bar = document.getElementById('roas-bar');
-            const status = document.getElementById('roas-status');
-            
-            // Calculate percentage (cap at 500% ROAS = 100% bar)
-            const percentage = Math.min((roas / 5) * 100, 100);
-            bar.style.width = percentage + '%';
+        // Add campaign
+        function addCampaign() {
+            const name = document.getElementById('campaignName').value || `Campaign ${campaignCounter}`;
+            const budget = parseFloat(document.getElementById('budget').value) || 0;
+            const cpm = parseFloat(document.getElementById('cpm').value) || 0;
+            const cpc = parseFloat(document.getElementById('cpc').value) || 0;
+            const cvr = parseFloat(document.getElementById('cvr').value) || 0;
+            const productPrice = parseFloat(document.getElementById('productPrice').value) || 0;
 
-            // Update status text
-            if (roas < 1) {
-                status.textContent = 'ขาดทุน';
-                status.style.color = '#ef4444';
-            } else if (roas < 2) {
-                status.textContent = 'ดี';
-                status.style.color = '#eab308';
-            } else if (roas < 4) {
-                status.textContent = 'ดีมาก';
-                status.style.color = '#22c55e';
-            } else {
-                status.textContent = 'ยอดเยี่ยม!';
-                status.style.color = '#4ade80';
+            if (budget <= 0) {
+                showToast('กรุณากรอกงบประมาณ', '⚠️');
+                return;
             }
+
+            const metrics = calculateMetrics(budget, cpm, cpc, cvr, productPrice);
+            const color = campaignColors[campaigns.length % campaignColors.length];
+
+            const campaign = {
+                id: Date.now(),
+                name,
+                budget,
+                cpm,
+                cpc,
+                cvr,
+                productPrice,
+                color,
+                ...metrics
+            };
+
+            campaigns.push(campaign);
+            campaignCounter++;
+
+            // Update campaign name for next entry
+            document.getElementById('campaignName').value = `Campaign ${campaignCounter}`;
+
+            updateTable();
+            updateStats();
+            showToast(`บันทึก "${name}" สำเร็จ!`);
         }
 
-        // Toggle formula visibility
+        // Update table
+        function updateTable() {
+            const table = document.getElementById('comparisonTable');
+            const emptyState = document.getElementById('emptyState');
+            const tbody = document.getElementById('tableBody');
+            const exportBtn = document.getElementById('exportBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const statsSummary = document.getElementById('statsSummary');
+
+            if (campaigns.length === 0) {
+                table.style.display = 'none';
+                emptyState.style.display = 'block';
+                exportBtn.style.display = 'none';
+                clearBtn.style.display = 'none';
+                statsSummary.style.display = 'none';
+                return;
+            }
+
+            table.style.display = 'table';
+            emptyState.style.display = 'none';
+            exportBtn.style.display = 'inline-flex';
+            clearBtn.style.display = 'inline-flex';
+            statsSummary.style.display = 'grid';
+
+            tbody.innerHTML = campaigns.map((c, index) => `
+                <tr>
+                    <td>
+                        <div class="campaign-name-cell">
+                            <span class="campaign-color" style="background: ${c.color}"></span>
+                            ${c.name}
+                        </div>
+                    </td>
+                    <td>${formatNumber(c.budget)}</td>
+                    <td>${formatNumber(c.cpm, 2)}</td>
+                    <td>${formatNumber(c.cpc, 2)}</td>
+                    <td>${formatNumber(c.cvr, 2)}</td>
+                    <td>${formatNumber(c.productPrice)}</td>
+                    <td>${formatNumber(c.impressions)}</td>
+                    <td>${formatNumber(c.clicks)}</td>
+                    <td>${formatNumber(c.ctr, 2)}</td>
+                    <td class="cell-highlight">${formatNumber(c.conversions)}</td>
+                    <td class="cell-highlight">${formatNumber(c.cpa, 2)}</td>
+                    <td class="cell-success">${formatNumber(c.revenue)}</td>
+                    <td class="${c.roas >= 1 ? 'cell-success' : 'cell-error'}">${formatNumber(c.roas, 2)}x</td>
+                    <td class="${c.profit >= 0 ? 'cell-success' : 'cell-error'}">${formatNumber(c.profit)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn" onclick="editCampaign(${c.id})" title="แก้ไข">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteCampaign(${c.id})" title="ลบ">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Update stats
+        function updateStats() {
+            if (campaigns.length === 0) return;
+
+            const totalBudget = campaigns.reduce((sum, c) => sum + c.budget, 0);
+            const totalRevenue = campaigns.reduce((sum, c) => sum + c.revenue, 0);
+            const totalProfit = campaigns.reduce((sum, c) => sum + c.profit, 0);
+            const avgRoas = totalBudget > 0 ? totalRevenue / totalBudget : 0;
+
+            document.getElementById('totalCampaigns').textContent = campaigns.length;
+            document.getElementById('totalBudget').textContent = '฿' + formatNumber(totalBudget);
+            document.getElementById('totalRevenue').textContent = '฿' + formatNumber(totalRevenue);
+            document.getElementById('totalProfit').textContent = '฿' + formatNumber(totalProfit);
+            document.getElementById('totalProfit').className = `stat-value ${totalProfit >= 0 ? 'green' : 'cell-error'}`;
+            document.getElementById('avgRoas').textContent = formatNumber(avgRoas, 2) + 'x';
+        }
+
+        // Edit campaign
+        function editCampaign(id) {
+            const campaign = campaigns.find(c => c.id === id);
+            if (!campaign) return;
+
+            document.getElementById('campaignName').value = campaign.name;
+            document.getElementById('budget').value = campaign.budget;
+            document.getElementById('cpm').value = campaign.cpm;
+            document.getElementById('cpc').value = campaign.cpc;
+            document.getElementById('cvr').value = campaign.cvr;
+            document.getElementById('productPrice').value = campaign.productPrice;
+
+            // Remove the campaign (will be re-added when saved)
+            campaigns = campaigns.filter(c => c.id !== id);
+            updateTable();
+            updateStats();
+            updatePreview();
+
+            showToast('กำลังแก้ไข - กด "บันทึกแคมเปญ" เพื่อบันทึก', '✏️');
+        }
+
+        // Delete campaign
+        function deleteCampaign(id) {
+            const campaign = campaigns.find(c => c.id === id);
+            if (!campaign) return;
+
+            campaigns = campaigns.filter(c => c.id !== id);
+            updateTable();
+            updateStats();
+
+            showToast(`ลบ "${campaign.name}" แล้ว`, '🗑️');
+        }
+
+        // Clear all campaigns
+        function clearAllCampaigns() {
+            if (campaigns.length === 0) return;
+            if (!confirm('ต้องการลบแคมเปญทั้งหมด?')) return;
+
+            campaigns = [];
+            campaignCounter = 1;
+            document.getElementById('campaignName').value = 'Campaign 1';
+            updateTable();
+            updateStats();
+
+            showToast('ลบแคมเปญทั้งหมดแล้ว', '🗑️');
+        }
+
+        // Export to CSV
+        function exportCSV() {
+            if (campaigns.length === 0) return;
+
+            const headers = [
+                'Campaign Name',
+                'Budget (฿)',
+                'CPM (฿)',
+                'CPC (฿)',
+                'CVR (%)',
+                'Product Price/Unit (฿)',
+                'Impressions',
+                'Clicks',
+                'CTR (%)',
+                'Conversions',
+                'CPA (฿)',
+                'Revenue (฿)',
+                'ROAS',
+                'Profit (฿)'
+            ];
+
+            const rows = campaigns.map(c => [
+                c.name,
+                c.budget,
+                c.cpm,
+                c.cpc,
+                c.cvr,
+                c.productPrice,
+                Math.round(c.impressions),
+                Math.round(c.clicks),
+                c.ctr.toFixed(2),
+                Math.round(c.conversions),
+                c.cpa.toFixed(2),
+                Math.round(c.revenue),
+                c.roas.toFixed(2),
+                Math.round(c.profit)
+            ]);
+
+            // Add summary row
+            const totalBudget = campaigns.reduce((sum, c) => sum + c.budget, 0);
+            const totalRevenue = campaigns.reduce((sum, c) => sum + c.revenue, 0);
+            const totalProfit = campaigns.reduce((sum, c) => sum + c.profit, 0);
+            const totalImpressions = campaigns.reduce((sum, c) => sum + c.impressions, 0);
+            const totalClicks = campaigns.reduce((sum, c) => sum + c.clicks, 0);
+            const totalConversions = campaigns.reduce((sum, c) => sum + c.conversions, 0);
+            const avgCtr = totalImpressions > 0 ? (totalClicks / totalImpressions) * 100 : 0;
+            const avgCpa = totalConversions > 0 ? totalBudget / totalConversions : 0;
+            const avgRoas = totalBudget > 0 ? totalRevenue / totalBudget : 0;
+
+            rows.push([
+                'TOTAL / AVERAGE',
+                totalBudget,
+                '-',
+                '-',
+                '-',
+                '-',
+                Math.round(totalImpressions),
+                Math.round(totalClicks),
+                avgCtr.toFixed(2),
+                Math.round(totalConversions),
+                avgCpa.toFixed(2),
+                Math.round(totalRevenue),
+                avgRoas.toFixed(2),
+                Math.round(totalProfit)
+            ]);
+
+            const csvContent = [
+                headers.join(','),
+                ...rows.map(row => row.map(cell => 
+                    typeof cell === 'string' && cell.includes(',') ? `"${cell}"` : cell
+                ).join(','))
+            ].join('\n');
+
+            const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `media-buying-comparison-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('ดาวน์โหลด CSV สำเร็จ!', '📥');
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('campaignName').value = `Campaign ${campaignCounter}`;
+            document.getElementById('budget').value = 100000;
+            document.getElementById('cpm').value = 50;
+            document.getElementById('cpc').value = 5;
+            document.getElementById('cvr').value = 2.5;
+            document.getElementById('productPrice').value = 500;
+            updatePreview();
+        }
+
+        // Toggle formula
         function toggleFormula() {
             const toggle = document.getElementById('formulaToggle');
             const content = document.getElementById('formulaContent');
@@ -911,23 +1352,28 @@
             content.classList.toggle('active');
         }
 
-        // Reset calculator
-        function resetCalculator() {
-            document.getElementById('budget').value = 100000;
-            document.getElementById('cpm').value = 50;
-            document.getElementById('cpc').value = 5;
-            document.getElementById('cvr').value = 2.5;
-            document.getElementById('avgRevenue').value = 500;
-            calculate();
+        // Show toast
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = toast.querySelector('.toast-icon');
+
+            toastMessage.textContent = message;
+            toastIcon.textContent = icon;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
         }
 
-        // Add event listeners to all inputs
+        // Add event listeners
         document.querySelectorAll('input').forEach(input => {
-            input.addEventListener('input', calculate);
+            input.addEventListener('input', updatePreview);
         });
 
-        // Initial calculation
-        calculate();
+        // Initial preview
+        updatePreview();
     </script>
 </body>
 </html>
